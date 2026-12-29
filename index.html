@@ -94,6 +94,43 @@ html,body{width:100%;height:100%;overflow:hidden;background:#10151b;color:#f6f1e
 #psum{font-size:1.3rem;line-height:1.7;margin:1.1rem 0 .3rem}
 #psum strong{font-size:2.8rem;font-weight:300;margin-right:.8rem;vertical-align:-.25rem}
 #tip{color:#ffd58c;font-size:1.2rem;margin-bottom:.8rem;line-height:1.5}
+#phead{flex-wrap:wrap}
+#tabs{display:flex}
+#tabs button{margin:0 .25rem}
+#tabs button.on{background:#ffc34d;color:#1a1408;font-weight:600}
+.tab{display:none}.tab.on{display:block}
+#t_hr .h{color:#ffd58c;font-size:1.25rem;margin:1rem 0 .4rem}
+.hg{display:flex;flex-wrap:wrap;margin:0 -.3rem}
+.hc{width:12.5%;padding:.3rem}.port .hc{width:16.66%}
+.hc>div{background:#1e2935;border-radius:.6rem;text-align:center;padding:.55rem .2rem}
+.hc svg{width:2.6rem;height:2.6rem;display:block;margin:.1rem auto}
+.hc b{font-weight:300;font-size:1.9rem;display:block;line-height:1.15}
+.hc em{font-style:normal;color:#ffd58c;font-size:1rem}
+.hc s{text-decoration:none;display:block;font-size:.9rem;color:#c9d2da;white-space:nowrap;overflow:hidden}
+.hc u{text-decoration:none;color:#8fc7f2;font-size:.95rem}
+#t_map{position:absolute;left:0;right:0;top:5.6rem;bottom:0;background:#6f6f6f}
+.port #t_map{top:9.2rem}
+#mbox{position:absolute;left:0;top:0;right:13rem;bottom:0;overflow:auto;-webkit-overflow-scrolling:touch;background:#10151b}
+#mbox iframe{width:100%;height:100%;border:0;display:block}
+#mbox img{display:block;width:100%;height:100%;object-fit:contain}
+#mmenu{position:absolute;right:0;top:0;bottom:0;width:13rem;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#18212b;padding:.5rem .6rem}
+#mmenu p{color:#b9c4cf;font-size:.9rem;margin:.5rem .3rem .2rem}
+#mmenu a{display:flex;align-items:center;justify-content:flex-end;color:#f6f1e7;text-decoration:none;font-size:1.1rem;background:#33404d;border-radius:1.5rem;padding:.25rem .3rem .25rem .8rem;margin:.28rem 0;min-height:2.6rem}
+#mmenu a.on{background:#9c0000;font-weight:600}
+#mmenu a i{width:2.1rem;height:2.1rem;border-radius:50%;margin-left:.6rem;border:2px solid rgba(255,255,255,.55);flex:none}
+#t_al .top{display:flex;align-items:center;justify-content:space-between;margin:1rem 0}
+#t_al .ld{text-align:center}#t_al .ld b{display:block;font-weight:300;font-size:3.6rem;line-height:1.2}
+#t_al .ld span{color:#d9d2c4;font-size:1.2rem}
+.yj{display:flex;margin:.6rem -.5rem}.yj>div{flex:1;margin:0 .5rem;background:#1e2935;border-radius:.8rem;padding:1rem 1.2rem;font-size:1.25rem;line-height:1.75}
+.yj b{display:inline-block;width:2.8rem;height:2.8rem;line-height:2.8rem;border-radius:50%;text-align:center;font-size:1.6rem;margin-bottom:.4rem}
+.yj .y b{background:#b3261e;color:#fff}.yj .j b{background:#3a4652;color:#e6e6e6}
+.af{display:flex;flex-wrap:wrap}.af div{width:33.33%;padding:.45rem 0;font-size:1.15rem}.af i{font-style:normal;color:#b9c4cf;margin-right:.7rem}
+#lunar{color:#ffd58c;font-size:1.15rem;margin-top:.2rem}
+#yj{font-size:1.15rem;color:#f0eadd;margin-bottom:.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#yj:empty{display:none}#yj b{font-weight:600;color:#ff9a86;margin-right:.4rem}#yj b+span{margin-right:1.4rem}#yj b.j{color:#b9c4cf}
+#dt{text-align:right}
+.split #lunar{font-size:1rem}
+.split #yj{white-space:normal;font-size:1rem;line-height:1.5}
 .lab{color:#b9c4cf;font-size:1rem;margin:.6rem 0 .2rem}
 #hours svg{width:100%;display:block}
 #set{position:absolute;left:0;top:0;right:0;bottom:0;background:#131b24;padding:1.8rem 2.2rem 3rem;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -119,19 +156,22 @@ html,body{width:100%;height:100%;overflow:hidden;background:#10151b;color:#f6f1e
 <body class="overlay">
 <div id="stage"><div class="bg"></div><div class="bg"></div><img alt=""><img alt=""><canvas id="fx"></canvas><div id="empty"><span id="hint"></span></div></div>
 <div id="info">
-  <div id="memo"></div>
+  <div id="memo"></div><div id="yj"></div>
   <div id="row">
     <div id="now"><div id="nicon"></div><div><div id="temp">--°</div><div id="desc">讀取天氣中</div></div></div>
-    <div id="side"><div id="ck"><div id="clock"></div><div id="date"></div></div><div id="days"></div></div>
+    <div id="side"><div id="ck"><div id="clock"></div><div id="dt"><div id="date"></div><div id="lunar"></div></div></div><div id="days"></div></div>
   </div>
 </div>
 <div id="off"></div>
 <div id="panel">
-  <div id="phead"><select id="place"></select><div><button id="open">照片與設定</button> <button id="close">回到相框</button></div></div>
-  <div id="psum"></div><div id="tip"></div>
+  <div id="phead"><select id="place"></select><div id="tabs"><button data-t="wx">天氣</button><button data-t="hr">每小時</button><button data-t="map">全球氣象</button><button data-t="al">農民曆</button></div><div><button id="open">照片與設定</button> <button id="close">回到相框</button></div></div>
+  <div id="t_wx" class="tab"><div id="psum"></div><div id="tip"></div>
   <div class="lab">未來 24 小時：線是氣溫，藍柱是降雨機率</div><div id="hours"></div>
   <div id="week"></div>
-  <div class="src">天氣資料：<a href="https://open-meteo.com/">Open-Meteo.com</a></div>
+  <div class="src" id="src"></div></div>
+  <div id="t_hr" class="tab"></div>
+  <div id="t_map" class="tab"><div id="mbox"></div><div id="mmenu"></div></div>
+  <div id="t_al" class="tab"></div>
 </div>
 <div id="set">
   <div id="phead2" style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:1.6rem">照片與設定</div><button id="done">完成</button></div>
@@ -141,6 +181,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#10151b;color:#f6f1e
   <div class="f"><span>天氣地區</span><select id="s_place"></select></div>
   <div class="f"><span>版面</span><select id="s_layout"><option value="overlay">相片全螢幕</option><option value="split">相片與資訊分開</option></select></div>
   <div class="f"><span>相片大小</span><select id="s_fit"><option value="contain">完整顯示，不裁切</option><option value="cover">填滿畫面（會裁邊）</option></select></div>
+  <div class="f"><span>主畫面預報</span><select id="s_low"><option value="alt">5 天與每小時輪流</option><option value="days">只顯示 5 天</option><option value="hours">只顯示每小時</option></select></div>
+  <div class="f"><span>主畫面農民曆</span><select id="s_alm"><option value="1">顯示</option><option value="0">不顯示</option></select></div>
   <div class="f"><span>天氣動畫</span><select id="s_fx"><option value="auto">依目前天氣</option><option value="off">關閉</option><option value="sun">固定：晴天</option><option value="stars">固定：晴朗夜空</option><option value="cloud">固定：多雲</option><option value="rain">固定：下雨</option><option value="storm">固定：雷雨</option><option value="snow">固定：下雪</option><option value="fog">固定：起霧</option></select></div>
   <div class="f"><span>換照片時間</span><select id="s_seconds"><option value="10">10 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="60">1 分鐘</option><option value="300">5 分鐘</option><option value="1800">30 分鐘</option></select></div>
   <div class="f"><span>播放順序</span><select id="s_shuffle"><option value="1">隨機</option><option value="0">新的先播</option></select></div>
@@ -155,12 +197,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#10151b;color:#f6f1e
 function $(id){return document.getElementById(id);}
 var S={},photos=[],order=[],pos=-1,front=0,busy=false,lastShow=0,wx=null,wxPlace='',cache={},db=null,curUrl='',
     panelTimer=null,wakeUntil=0,loadedAt=new Date().getTime(),PROBE='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/2wBDACgcHiMeGSgjISMtKygwPGRBPDc3PHtYXUlkkYCZlo+AjIqgtObDoKrarYqMyP/L2u71////m8H////6/+b9//j/2wBDASstLTw1PHZBQXb4pYyl+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj4+Pj/wAARCAACAAMDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDFooooA//Z',autoTurn=true;
-var PL=[['新北土城',24.972,121.443],['新北板橋',25.011,121.462],['新北三峽',24.934,121.369],['新北中和',24.999,121.499],['新北新莊',25.036,121.450],['新北淡水',25.170,121.441],['台北市',25.038,121.564],['基隆市',25.128,121.742],['桃園市',24.993,121.301],['新竹市',24.804,120.971],['新竹竹北',24.839,121.004],['苗栗市',24.560,120.821],['台中市',24.148,120.674],['彰化市',24.081,120.538],['南投市',23.910,120.684],['日月潭',23.866,120.916],['雲林斗六',23.709,120.543],['嘉義市',23.480,120.449],['阿里山',23.511,120.803],['台南市',22.999,120.227],['高雄市',22.627,120.301],['屏東市',22.676,120.494],['墾丁',21.946,120.798],['宜蘭市',24.757,121.753],['花蓮市',23.977,121.604],['台東市',22.758,121.144],['澎湖馬公',23.565,119.566],['金門',24.432,118.317],['馬祖南竿',26.160,119.950]];
+var PL=[["新北土城",24.972,121.443,"069","土城區"],["新北板橋",25.011,121.462,"069","板橋區"],["新北三峽",24.934,121.369,"069","三峽區"],["新北中和",24.999,121.499,"069","中和區"],["新北新莊",25.036,121.45,"069","新莊區"],["新北淡水",25.17,121.441,"069","淡水區"],["台北市",25.038,121.52,"061","中正區"],["基隆市",25.128,121.742,"049","中正區"],["桃園市",24.993,121.301,"005","桃園區"],["新竹市",24.804,120.971,"053","東區"],["新竹竹北",24.839,121.004,"009","竹北市"],["苗栗市",24.56,120.821,"013","苗栗市"],["台中市",24.142,120.664,"073","西區"],["彰化市",24.081,120.538,"017","彰化市"],["南投市",23.91,120.684,"021","南投市"],["日月潭",23.866,120.916,"021","魚池鄉"],["雲林斗六",23.709,120.543,"025","斗六市"],["嘉義市",23.48,120.449,"057","東區"],["阿里山",23.511,120.803,"029","阿里山鄉"],["台南市",22.992,120.2,"077","中西區"],["高雄市",22.627,120.32,"065","苓雅區"],["屏東市",22.676,120.494,"033","屏東市"],["墾丁",21.946,120.798,"033","恆春鎮"],["宜蘭市",24.757,121.753,"001","宜蘭市"],["花蓮市",23.977,121.604,"041","花蓮市"],["台東市",22.758,121.144,"037","臺東市"],["澎湖馬公",23.565,119.566,"045","馬公市"],["金門",24.432,118.317,"085","金城鎮"],["馬祖南竿",26.16,119.95,"081","南竿鄉"]];
 var WD=['日','一','二','三','四','五','六'];
 function pad(n){return n<10?'0'+n:''+n;}
 function now(){return new Date().getTime();}
-function get(url,cb){
-  var x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=20000;
+function get(url,cb,ms){
+  var x=new XMLHttpRequest();x.open('GET',url,true);x.timeout=ms||20000;
   x.onload=function(){var d=null;try{d=JSON.parse(x.responseText);}catch(e){}cb(x.status===200?d:null);};
   x.onerror=x.ontimeout=function(){cb(null);};x.send();
 }
@@ -210,25 +252,36 @@ function tip(cur,rain){
 function dayName(iso,i){if(i===0)return'今天';if(i===1)return'明天';var p=iso.split('-');return'週'+WD[new Date(+p[0],p[1]-1,+p[2]).getDay()];}
 function r(n){return Math.round(n);}
 function pct(n){return n===null||n===undefined?0:n;}
+function pc(n){return n===null||n===undefined?'－':n+'%';}
+function esc(s){return String(s===undefined||s===null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';';});}
 function daysHtml(d,from,to){
   var h='',i;
   for(i=from;i<to&&i<d.time.length;i++)h+='<div class="day"><em>'+dayName(d.time[i],i)+'</em>'+icon(d.weather_code[i],true)+
-    '<span>'+r(d.temperature_2m_max[i])+'° <i>'+r(d.temperature_2m_min[i])+'°</i></span><u>'+pct(d.precipitation_probability_max[i])+'%</u></div>';
+    '<span>'+r(d.temperature_2m_max[i])+'° <i>'+r(d.temperature_2m_min[i])+'°</i></span><u>'+pc(d.precipitation_probability_max[i])+'</u></div>';
   return h;
 }
+function hoursHtml(h,n){
+  var o='',i;for(i=0;i<n&&i<h.time.length;i++)o+='<div class="day"><em>'+(i===0?'現在':+h.time[i].slice(11,13)+'時')+'</em>'+icon(h.weather_code[i],h.is_day[i]===1)+'<span>'+r(h.temperature_2m[i])+'°</span><u>'+pc(h.precipitation_probability[i])+'</u></div>';
+  return o;
+}
+var lowHours=false,alShown=0;
+function drawLow(){if(!wx)return;var h=S.low==='hours'||(S.low==='alt'&&lowHours);
+  $('days').innerHTML=h?hoursHtml(wx.data.hourly,S.layout==='split'&&window.innerWidth>window.innerHeight?5:6):daysHtml(wx.data.daily,0,5);}
 function drawMain(){
   if(!wx)return;var c=wx.data.current,d=wx.data.daily;
   $('nicon').innerHTML=icon(c.weather_code,c.is_day===1,S.fx!=='off');
   fxPick();
   $('temp').innerHTML=r(c.temperature_2m)+'°';
-  $('desc').textContent=wx.place+' '+word(c.weather_code)+'，體感 '+r(c.apparent_temperature)+'°';
-  $('days').innerHTML=daysHtml(d,0,5);
+  $('desc').textContent=wx.place+' '+(c.text||word(c.weather_code))+'，體感 '+r(c.apparent_temperature)+'°';
+  drawLow();
 }
 function drawPanel(w){
-  if(!w){$('psum').textContent='目前抓不到天氣，稍後會自動再試。';$('tip').textContent='';$('hours').innerHTML='';$('week').innerHTML='';return;}
+  if(!w){$('psum').textContent='目前抓不到天氣，稍後會自動再試。';$('tip').textContent='';$('hours').innerHTML='';$('week').innerHTML='';$('t_hr').innerHTML='';$('src').textContent='';return;}
   var c=w.data.current,d=w.data.daily,h=w.data.hourly,i,s=0,cur=c.time.slice(0,13);
-  $('psum').innerHTML='<strong>'+r(c.temperature_2m)+'°</strong>'+word(c.weather_code)+'，體感 '+r(c.apparent_temperature)+'°，濕度 '+r(c.relative_humidity_2m)+
-    '%，風速 '+r(c.wind_speed_10m)+' km/h，日出 '+d.sunrise[0].slice(11)+'，日落 '+d.sunset[0].slice(11);
+  $('psum').innerHTML='<strong>'+r(c.temperature_2m)+'°</strong>'+esc(c.text||word(c.weather_code))+'，體感 '+r(c.apparent_temperature)+'°，濕度 '+r(c.relative_humidity_2m)+
+    '%，風速每秒 '+r(c.wind_speed_10m)+' 公尺'+(d.sunrise[0]?'，日出 '+esc(d.sunrise[0].slice(11))+'，日落 '+esc(d.sunset[0].slice(11)):'');
+  $('src').innerHTML=w.src==='cwa'?'資料來源：中央氣象署開放資料，預報 '+esc(w.issue)+' 發布'+(c.obs?'，目前氣溫為即時觀測':'，目前氣溫為預報值'):'氣象署暫時連不上，改用備援資料：<a href="https://open-meteo.com/">Open-Meteo.com</a>';
+  drawHours(w);
   $('tip').textContent=tip(c,pct(d.precipitation_probability_max[0]));
   for(i=0;i<h.time.length;i++)if(h.time[i].slice(0,13)===cur){s=i;break;}
   var port=document.body.className.indexOf('port')>=0,step=3,W=port?700:960,H=200,n=24,T=[],lo=99,hi=-99,pts='',bars='',txt='',x,y,p;
@@ -245,11 +298,81 @@ function drawPanel(w){
   $('hours').innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+bars+'<polyline points="'+pts+'" fill="none" stroke="#ffc34d" stroke-width="3" stroke-linejoin="round"/>'+txt+'</svg>';
   $('week').innerHTML=daysHtml(d,0,7);
 }
+function drawHours(w){
+  var h=w.data.hourly,o='',i,day='',D,dn;
+  for(i=0;i<24&&i<h.time.length;i++){D=h.time[i].slice(0,10);
+    if(D!==day){dn=D.split('-');o+=(day?'</div>':'')+'<div class="h">'+(day?'明天':'今天')+' '+(+dn[1])+'月'+(+dn[2])+'日</div><div class="hg">';day=D;}
+    o+='<div class="hc"><div><em>'+(i===0?'現在':+h.time[i].slice(11,13)+'時')+'</em>'+icon(h.weather_code[i],h.is_day[i]===1)+'<b>'+r(h.temperature_2m[i])+'°</b><s>'+esc(h.text?h.text[i]:word(h.weather_code[i]))+'</s><u>降雨 '+pc(h.precipitation_probability[i])+'</u></div></div>';}
+  $('t_hr').innerHTML=o+'</div><div class="src">'+$('src').innerHTML+'</div>';
+}
+/* ---------- 中央氣象署開放資料 ---------- */
+var fcache={},ocache={};
+function code(s){
+  s=s||'';if(s.indexOf('雷')>=0)return 95;if(s.indexOf('雪')>=0)return 73;
+  if(s.indexOf('雨')>=0)return s.indexOf('大雨')>=0||s.indexOf('豪雨')>=0?65:s.indexOf('陣雨')>=0?80:61;
+  if(s.indexOf('霧')>=0)return 45;if(s.indexOf('晴')>=0)return s==='晴'||s==='晴天'?0:1;
+  if(s.indexOf('陰')>=0)return 3;return 2;
+}
+function num(v){v=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(v)?null:v;}
+function cwaFile(id,town,cb){
+  get('https://cwaopendata.s3.ap-northeast-1.amazonaws.com/Forecast/F-D0047-'+id+'.json',function(d){
+    try{var ds=d.cwaopendata.Dataset,L=ds.Locations,i,j,x,o={},e;if(L.length)L=L[0];L=L.Location;
+      for(i=0;i<L.length;i++)if(L[i].LocationName===town)x=L[i];
+      for(i=0;i<x.WeatherElement.length;i++){e=x.WeatherElement[i];o[e.ElementName]=e.Time.map(function(q){return{s:+new Date(q.DataTime||q.StartTime),e:q.EndTime?+new Date(q.EndTime):0,d:(q.DataTime||q.StartTime).slice(0,10),v:q.ElementValue};});}
+      cb({geo:x.Geocode,issue:ds.DatasetInfo.IssueTime,el:o});}catch(z){cb(null);}
+  },60000);
+}
+function forecast(p,cb){
+  var k=p[0],c=fcache[k];if(c&&now()-c.at<3600000)return cb(c);
+  cwaFile(p[3],p[4],function(a){if(!a)return cb(c||null);
+    var n=+p[3]+2;cwaFile((n<10?'00':'0')+n,p[4],function(b){if(!b)return cb(c||null);fcache={};c=fcache[k]={at:now(),h:a,w:b};cb(c);});});
+}
+/* 即時觀測：放在隔離的小框裡讀，碰不到看板裡的照片與設定 */
+function observe(geo,cb){
+  var c=ocache[geo];if(c&&now()-c.at<540000)return cb(c);
+  var big=geo.charAt(0)==='6',cty=big?geo.slice(0,2):geo.slice(0,5),id=big?cty+'0'+geo.slice(5,7)+'00':geo.slice(0,7),f=document.createElement('iframe'),done=false,tm;
+  function fin(v){if(done)return;done=true;clearTimeout(tm);window.removeEventListener('message',on);if(f.parentNode)f.parentNode.removeChild(f);cb(v);}
+  function on(e){if(e.source!==f.contentWindow)return;var g=e.data&&e.data.g;if(!g||num(g.C_T)===null)return fin(null);
+    ocache={};c=ocache[geo]={at:now(),t:num(g.C_T),a:num(g.C_AT),h:num(g.RH),up:/^\d\d:\d\d$/.test(g.Sunrise)?g.Sunrise:'',dn:/^\d\d:\d\d$/.test(g.Sunset)?g.Sunset:''};fin(c);}
+  window.addEventListener('message',on);f.setAttribute('sandbox','allow-scripts');f.style.display='none';
+  f.srcdoc='<script src="https://www.cwa.gov.tw/Data/js/GT/TableData_GT_T_'+cty+'.js?t='+Math.floor(now()/600000)+'"><\/script><script>parent.postMessage({g:window.GT&&GT["'+id+'"]},"*")<\/script>';
+  document.body.appendChild(f);tm=setTimeout(function(){fin(null);},15000);
+}
+function iso(ms){var d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':00';}
+function build(name,fc,ob){
+  var E=fc.h.el,W=fc.w.el,t0=Math.floor(now()/3600000)*3600000,i,ms,H={time:[],temperature_2m:[],precipitation_probability:[],weather_code:[],text:[],is_day:[]},
+    up=ob&&ob.up||'06:00',dn=ob&&ob.dn||'18:00',D={time:[],weather_code:[],text:[],temperature_2m_max:[],temperature_2m_min:[],precipitation_probability_max:[],sunrise:[],sunset:[]},map={},today=iso(now()).slice(0,10);
+  function at(a,m,k){var p=null,j;for(j=0;j<a.length;j++)if(a[j].s<=m)p=a[j];p=p||a[0];return p?p.v[k]:null;}
+  function lin(a,m,k){var p=null,q=null,j;for(j=0;j<a.length;j++){if(a[j].s<=m)p=a[j];else{q=a[j];break;}}if(!p)p=q;if(!p)return null;if(!q||p.s===m||p===q)return num(p.v[k]);return num(p.v[k])+(num(q.v[k])-num(p.v[k]))*(m-p.s)/(q.s-p.s);}
+  for(i=0;i<=24;i++){ms=t0+i*3600000;var w=at(E['天氣現象'],ms,'Weather'),ts=iso(ms),hm=ts.slice(11,16);
+    H.time.push(ts);H.temperature_2m.push(lin(E['溫度'],ms,'Temperature'));H.precipitation_probability.push(num(at(E['3小時降雨機率'],ms,'ProbabilityOfPrecipitation')));
+    H.text.push(w);H.weather_code.push(code(w));H.is_day.push(hm>=up&&hm<dn?1:0);}
+  function day(k){if(!map[k])map[k]={hi:-99,lo:99,p:null,t:''};return map[k];}
+  W['最高溫度'].forEach(function(q){var v=num(q.v.MaxTemperature);if(v!==null)day(q.d).hi=Math.max(day(q.d).hi,v);});
+  W['最低溫度'].forEach(function(q){var v=num(q.v.MinTemperature);if(v!==null)day(q.d).lo=Math.min(day(q.d).lo,v);});
+  W['12小時降雨機率'].forEach(function(q){var v=num(q.v.ProbabilityOfPrecipitation);if(v!==null)day(q.d).p=Math.max(day(q.d).p||0,v);});
+  W['天氣現象'].forEach(function(q){if(!day(q.d).t)day(q.d).t=q.v.Weather;});
+  Object.keys(map).sort().forEach(function(k){var m=map[k];if(k<today||D.time.length>=7||m.hi===-99||m.lo===99)return;
+    if(k===today){H.time.forEach(function(x,n){if(x.slice(0,10)===k){m.hi=Math.max(m.hi,H.temperature_2m[n]);m.lo=Math.min(m.lo,H.temperature_2m[n]);}});if(ob){m.hi=Math.max(m.hi,ob.t);m.lo=Math.min(m.lo,ob.t);}}
+    D.time.push(k);D.temperature_2m_max.push(m.hi);D.temperature_2m_min.push(m.lo);D.precipitation_probability_max.push(m.p);D.text.push(m.t);D.weather_code.push(code(m.t));D.sunrise.push(ob&&ob.up?k+'T'+ob.up:'');D.sunset.push(ob&&ob.dn?k+'T'+ob.dn:'');});
+  if(H.temperature_2m[0]===null||!D.time.length||D.time[0]!==today)return null;
+  if(ob)H.temperature_2m[0]=ob.t;
+  return{place:name,at:now(),src:'cwa',issue:fc.h.issue.slice(5,16).replace('-','/').replace('T',' '),data:{current:{time:iso(now()),temperature_2m:H.temperature_2m[0],apparent_temperature:ob&&ob.a!==null?ob.a:lin(E['體感溫度'],now(),'ApparentTemperature'),
+    relative_humidity_2m:ob&&ob.h!==null?ob.h:lin(E['相對濕度'],now(),'RelativeHumidity'),weather_code:H.weather_code[0],text:H.text[0],is_day:H.is_day[0],wind_speed_10m:num(at(E['風速'],now(),'WindSpeed'))||0,obs:!!ob},hourly:H,daily:D}};
+}
 function fetchWx(name,cb){
+  var i,p=PL[0],c=cache[name];for(i=0;i<PL.length;i++)if(PL[i][0]===name)p=PL[i];
+  if(c&&now()-c.at<540000)return cb(c);
+  forecast(p,function(fc){
+    if(!fc)return backup(name,cb);
+    observe(fc.h.geo,function(ob){var w=null;try{w=build(name,fc,ob);}catch(e){}if(!w)return backup(name,cb);cache={};cache[name]=w;cb(w);});
+  });
+}
+function backup(name,cb){
   var i,p=PL[0],c=cache[name];for(i=0;i<PL.length;i++)if(PL[i][0]===name)p=PL[i];
   if(c&&now()-c.at<1200000)return cb(c);
   get('https://api.open-meteo.com/v1/forecast?latitude='+p[1]+'&longitude='+p[2]+'&timezone=Asia%2FTaipei&forecast_days=7&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset',function(d){
-    if(d&&d.current&&d.daily){c=cache[name]={place:name,at:now(),data:d};cb(c);}else cb(null);});
+    if(d&&d.current&&d.daily){var h=d.hourly,k0=iso(now()),n=Math.max(0,h.time.indexOf(k0)),q;for(q in h)h[q]=h[q].slice(n,n+25);d.current.wind_speed_10m/=3.6;c=cache[name]={place:name,at:now(),src:'om',data:d};cb(c);}else cb(null);});
 }
 function soft(id,el,done){
   if(S.fit!=='contain')return done();
@@ -319,7 +442,7 @@ function fxLoop(){
 }
 function loadWx(){var n=S.place;fetchWx(n,function(w){
   if(n!==S.place)return;
-  if(w){wx=w;save('wx',w);drawMain();$('off').style.display='none';}
+  if(w){wx=w;save('wx2',w);drawMain();$('off').style.display='none';}
   else{if(!wx||wx.place!==n)$('desc').textContent='目前抓不到天氣';
     else{$('off').textContent='天氣暫時無法更新';$('off').style.display='block';}setTimeout(loadWx,60000);}
 });}
@@ -410,16 +533,57 @@ $('file').onchange=function(){
   }
   next();
 };
-var DEF={place:'新北土城',seconds:20,layout:'overlay',fit:'contain',fx:'auto',v:2,shuffle:true,night_from:23,night_to:6,memo:''},KEYS=['memo','place','layout','fit','fx','seconds','shuffle','night_from','night_to'];
+var DEF={place:'新北土城',seconds:20,layout:'overlay',fit:'contain',fx:'auto',low:'alt',alm:true,v:2,shuffle:true,night_from:23,night_to:6,memo:''},KEYS=['memo','place','layout','fit','fx','low','alm','seconds','shuffle','night_from','night_to'];
 function initSet(){
   var o=load('set')||{},k,h='',i;if(o.v!==2){o.v=2;o.fit='contain';}for(k in DEF)S[k]=o[k]===undefined?DEF[k]:o[k];
   for(i=0;i<PL.length;i++)h+='<option>'+PL[i][0]+'</option>';$('place').innerHTML=$('s_place').innerHTML=h;
   h='';for(i=0;i<24;i++)h+='<option value="'+i+'">'+i+':00</option>';$('s_night_from').innerHTML=$('s_night_to').innerHTML=h;
-  KEYS.forEach(function(k){var e=$('s_'+k);e.value=k==='shuffle'?(S[k]?'1':'0'):S[k];
-    e.onchange=function(){var v=this.value;S[k]=k==='shuffle'?v==='1':(k==='seconds'||k.indexOf('night')===0)?+v:v;save('set',S);
-      layout();$('memo').textContent=S.memo;if(k==='place')loadWx();if(k==='fx'){drawMain();fxPick();}if(k==='fit'){pos--;show(1);}if(k==='shuffle'){order=photos.slice();if(S.shuffle)shuffle(order);pos=-1;}};});
+  KEYS.forEach(function(k){var e=$('s_'+k);e.value=k==='shuffle'||k==='alm'?(S[k]?'1':'0'):S[k];
+    e.onchange=function(){var v=this.value;S[k]=k==='shuffle'||k==='alm'?v==='1':(k==='seconds'||k.indexOf('night')===0)?+v:v;save('set',S);
+      layout();$('memo').textContent=S.memo;if(k==='place')loadWx();if(k==='fx'){drawMain();fxPick();}if(k==='low'||k==='layout')drawLow();if(k==='alm')alMain();if(k==='fit'){pos--;show(1);}if(k==='shuffle'){order=photos.slice();if(S.shuffle)shuffle(order);pos=-1;}};});
   $('memo').textContent=S.memo;
   $('hint').innerHTML=navigator.standalone===false?'請先按分享鈕，選「加入主畫面螢幕」<br>再從桌面的「家庭看板」圖示打開，加入照片':'還沒有照片<br>點一下畫面，選「照片與設定」就能加入';
+}
+var AL={},alDay=0;
+function alGet(d,cb){var y=d.getFullYear(),k=pad(d.getMonth()+1)+pad(d.getDate());if(AL[y])return cb(AL[y][k]);get('al'+y+'.json',function(j){if(j)AL[y]=j;cb(j&&j[k]);});}
+function some(s,n){s=s.split('、');return s.slice(0,n).join('、')+(s.length>n?'…':'');}
+function alMain(){var d=new Date(),k=d.toDateString();alGet(d,function(a){
+  if(k!==new Date().toDateString())return;
+  if(!a||!S.alm){$('lunar').textContent='';$('yj').innerHTML='';return;}
+  $('lunar').textContent='農曆'+a[0]+(a[3]?' '+a[3]:'');
+  $('yj').innerHTML='<b>宜</b><span>'+esc(some(a[4]||'諸事不宜',5))+'</span><b class="j">忌</b><span>'+esc(some(a[5]||'無',4))+'</span>';});}
+function alPanel(){
+  var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+alDay);
+  alGet(d,function(a){
+    var t=$('t_al');if(!a){t.innerHTML='<div class="top"><button id="ap">前一天</button><div class="ld">沒有這一天的農民曆資料</div><button id="an">後一天</button></div>';}
+    else{var hr={'子':'23-1','丑':'1-3','寅':'3-5','卯':'5-7','辰':'7-9','巳':'9-11','午':'11-13','未':'13-15','申':'15-17','酉':'17-19','戌':'19-21','亥':'21-23'};
+    t.innerHTML='<div class="top"><button id="ap">前一天</button><div class="ld"><span>'+d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WD[d.getDay()]+(alDay===0?'（今天）':'')+'</span><b>農曆'+esc(a[0])+'</b><span>'+esc(a[1])+'，生肖屬'+esc(a[2])+(a[3]?'，節氣'+esc(a[3]):'')+(a[11]?'，'+esc(a[11]):'')+'</span></div><button id="an">後一天</button></div>'+
+    '<div class="yj"><div class="y"><b>宜</b><br>'+esc(a[4]||'諸事不宜')+'</div><div class="j"><b>忌</b><br>'+esc(a[5]||'無')+'</div></div>'+
+    '<div class="af"><div><i>沖</i>'+esc(a[6])+'</div><div><i>煞</i>'+esc(a[7])+'方</div><div><i>值日</i>'+esc(a[12])+'日，'+esc(a[14])+(a[13]==='吉'?'（黃道）':'（黑道）')+'</div><div><i>喜神</i>'+esc(a[8])+'</div><div><i>財神</i>'+esc(a[9])+'</div><div><i>福神</i>'+esc(a[10])+'</div></div>'+
+    '<div style="font-size:1.15rem;line-height:1.8;margin-top:.4rem"><span style="color:#b9c4cf;margin-right:.7rem">吉時</span>'+a[15].split('').map(function(z){return z+'時（'+hr[z]+'點）';}).join('、')+'</div><div class="src">各家通書的宜忌略有不同，重要日子請再查您慣用的農民曆。</div>';}
+    $('ap').onclick=function(){alDay--;alPanel();};$('an').onclick=function(){alDay++;alPanel();};});
+}
+/* ---------- 全球氣象 ---------- */
+var CW='https://www.cwa.gov.tw/Data/',MAPS=[
+ ['w','radar','氣象雷達','#2fbf71,#ffd23f,#e4572e'],['w','satellite','衛星','#1b3b6f,#dfe7ee'],['w','wind','風速','#3d5a99,#5bbf6a,#c04f8a'],['w','rain','降雨、雷暴','#4a5a6a,#3f9bd8,#7ad36b'],['w','temp','溫度','#4fa36b,#f2b233,#e2592b'],['w','clouds','雲','#8a7a45,#e8eaee'],['w','waves','波浪','#2c5ea8,#a743b0'],['w','rainAccu','累積雨量','#2ee6c5,#ffdf3a,#e63b2e'],
+ ['c','radar/CV1_1000.png','台灣雷達回波','#2fbf71,#ffd23f'],['c','satellite/TWI_IR1_CR_800/TWI_IR1_CR_800.jpg','台灣衛星雲圖','#1b3b6f,#dfe7ee'],['c','rainfall/QZJ.jpg','台灣今日雨量','#3f9bd8,#c04f8a'],['c','temperature/temp.jpg','台灣氣溫分布','#4fa36b,#e2592b']],mapNow=0;
+function mapMenu(){
+  var h='<p>Windy 全球</p>',i;for(i=0;i<MAPS.length;i++){if(i===8)h+='<p>中央氣象署</p>';h+='<a data-m="'+i+'"'+(i===mapNow?' class="on"':'')+'>'+MAPS[i][2]+'<i style="background:linear-gradient(135deg,'+MAPS[i][3]+')"></i></a>';}
+  h+='<p>另開 Safari</p><a href="https://www.windy.com/?25.069,121.463,5" target="_blank" rel="noopener">颱風、航班追蹤<i style="background:#ad7c12"></i></a>';
+  $('mmenu').innerHTML=h;[].forEach.call(document.querySelectorAll('#mmenu a[data-m]'),function(a){a.onclick=function(){mapShow(+a.getAttribute('data-m'));};});
+}
+function mapShow(i){
+  mapNow=i;mapMenu();var m=MAPS[i],b=$('mbox');b.innerHTML='';
+  if(m[0]==='w'){var f=document.createElement('iframe');f.title='Windy '+m[2];f.src='https://embed.windy.com/embed.html?type=map&location=coordinates&metricRain=mm&metricTemp=%C2%B0C&metricWind=m/s&zoom=5&overlay='+m[1]+'&product='+(m[1]==='radar'||m[1]==='satellite'?m[1]:'ecmwf')+'&level=surface&lat=25.069&lon=121.463';b.appendChild(f);}
+  else{var g=new Image();g.alt=m[2];g.onerror=function(){b.textContent='圖片暫時讀不到';};g.src=CW+m[1]+'?t='+Math.floor(now()/300000);b.appendChild(g);}
+}
+var tabNow='wx';
+function tab(t){
+  tabNow=t;['wx','hr','map','al'].forEach(function(k){$('t_'+k).className='tab'+(k===t?' on':'');});
+  [].forEach.call($('tabs').children,function(b){b.className=b.getAttribute('data-t')===t?'on':'';});
+  if(t==='map')mapShow(mapNow);else $('mbox').innerHTML='';
+  if(t==='al'){alDay=0;alPanel();}
+  $('place').style.visibility=t==='wx'||t==='hr'?'visible':'hidden';$('panel').scrollTop=0;keep();
 }
 /* ---------- 版面、時鐘、夜間 ---------- */
 function layout(){
@@ -431,16 +595,16 @@ function isNight(hr){var a=S.night_from,b=S.night_to;if(a===undefined||a===b)ret
 function tick(){
   var d=new Date(),t=pad(d.getHours())+':'+pad(d.getMinutes()),n=isNight(d.getHours())&&now()>wakeUntil;
   if($('clock').textContent!==t){$('clock').textContent=t;$('night').textContent=t;
-    $('date').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WD[d.getDay()];}
+    $('date').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WD[d.getDay()];if(alShown!==d.getDate()){alShown=d.getDate();alMain();}}
   $('night').className=n?'on':'';
   if(!n&&$('panel').className!=='on'&&$('set').className!=='on'&&now()-lastShow>(S.seconds||20)*1000)show(1);
   /* 每天清晨重新整理一次，釋放舊 iPad 的記憶體；有網路時才做 */
   if(d.getHours()===4&&now()-loadedAt>7200000){loadedAt=now();if(navigator.onLine)location.reload();}
 }
 /* ---------- 觸控 ---------- */
-function openPanel(){wxPlace=S.place;$('place').value=S.place;drawPanel(wx);$('panel').className='on';keep();}
-function closePanel(){$('panel').className='';clearTimeout(panelTimer);lastShow=now();}
-function keep(){clearTimeout(panelTimer);panelTimer=setTimeout(closePanel,90000);}
+function openPanel(t){wxPlace=S.place;$('place').value=S.place;drawPanel(wx);$('panel').className='on';tab(typeof t==='string'?t:'wx');}
+function closePanel(){$('panel').className='';$('mbox').innerHTML='';clearTimeout(panelTimer);lastShow=now();}
+function keep(){clearTimeout(panelTimer);panelTimer=setTimeout(closePanel,tabNow==='map'?900000:120000);}
 $('close').onclick=closePanel;
 $('open').onclick=function(){closePanel();$('smsg').textContent='';grid();$('set').className='on';};
 $('done').onclick=function(){var a=document.activeElement;if(a&&a.blur)a.blur();$('set').className='';lastShow=now();window.scrollTo(0,0);};
@@ -448,17 +612,20 @@ $('place').onchange=function(){keep();var p=this.value;wxPlace=p;$('psum').textC
   fetchWx(p,function(w){if(wxPlace===p)drawPanel(w);});};
 $('panel').addEventListener('touchstart',keep,false);
 $('night').onclick=function(){wakeUntil=now()+300000;tick();};
-$('info').onclick=openPanel;
+$('info').onclick=function(){openPanel('wx');};
+$('yj').onclick=$('dt').onclick=function(e){e.stopPropagation();openPanel('al');};
+$('days').onclick=function(e){e.stopPropagation();openPanel('hr');};
+[].forEach.call($('tabs').children,function(b){b.onclick=function(){tab(b.getAttribute('data-t'));};});
 var sx=null,moved=false;
 $('stage').addEventListener('touchstart',function(e){sx=e.touches[0].clientX;moved=false;},false);
 $('stage').addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){moved=true;show(dx<0?1:-1);}},false);
 $('stage').onclick=function(){if(!moved)openPanel();moved=false;};
 document.addEventListener('touchmove',function(e){var n=e.target;while(n){if(n.id==='panel'||n.id==='set')return;n=n.parentNode;}e.preventDefault();},{passive:false});
 window.onresize=function(){layout();};
-initSet();layout();wx=load('wx');if(wx&&(wx.place!==S.place||now()-wx.at>43200000))wx=null;drawMain();loadWx();tick();
+initSet();layout();wx=load('wx2');if(wx&&(wx.place!==S.place||now()-wx.at>43200000))wx=null;drawMain();loadWx();tick();
 var probe=new Image();probe.onload=function(){autoTurn=probe.naturalWidth===2;};probe.src=PROBE;
 openDb(refresh);fxPick();fxLoop();
-setInterval(tick,1000);setInterval(loadWx,1500000);
+setInterval(tick,1000);setInterval(loadWx,600000);setInterval(function(){lowHours=!lowHours;if(S.low==='alt'&&$('panel').className!=='on')drawLow();},15000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')['catch'](function(){});
 })();
 </script>

@@ -1,5 +1,5 @@
 // 斷網時仍能打開看板：先抓新版，抓不到就用存好的
-var C='board-v2';
+var C='board-v3';
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','icon.png']);}));self.skipWaiting();});
 self.addEventListener('activate',function(e){e.waitUntil(self.clients.claim());});
 self.addEventListener('fetch',function(e){
