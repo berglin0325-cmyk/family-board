@@ -19,15 +19,21 @@ html,body{width:100%;height:100%;overflow:hidden;background:#10151b;color:#f6f1e
 #stage img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}
 #stage img.on{opacity:1}
 .contain #stage img{object-fit:contain}
+.contain.overlay #stage img{object-position:50% 0}
+.bg{position:absolute;left:-4%;top:-4%;width:108%;height:108%;background-size:cover;background-position:50% 50%;opacity:0;transition:opacity 1.4s}
+.contain .bg.on{opacity:.6}
+#fx{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 #empty{position:absolute;left:0;right:0;top:26%;text-align:center;display:none;color:#c9c2b4;font-size:1.3rem;line-height:1.8}
 #empty b{color:#ffc86b;font-weight:500}
 #info{position:absolute}
 #clock{font-weight:200;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #date{color:#e6dfd1}
 #now{display:flex;align-items:center}
-#now svg{width:4.6rem;height:4.6rem;flex:none;margin-right:.7rem}
-#temp{font-size:3.6rem;font-weight:300;line-height:1}
-#desc{font-size:1.1rem;margin-top:.3rem;color:#e6dfd1;white-space:nowrap}
+#nicon{flex:none}
+#nicon svg{display:block;width:100%;height:100%;overflow:visible}
+#temp{font-weight:200;line-height:.95;letter-spacing:-.03em}
+#desc{font-size:1.35rem;margin-top:.5rem;color:#f0eadd;white-space:nowrap}
+#ck{display:flex;align-items:baseline;justify-content:space-between}
 #days{display:flex}
 .day{flex:1;text-align:center;font-size:1rem}
 .day svg{width:2.3rem;height:2.3rem;display:block;margin:.2rem auto}
@@ -38,36 +44,45 @@ html,body{width:100%;height:100%;overflow:hidden;background:#10151b;color:#f6f1e
 #off{position:absolute;right:1rem;top:1rem;background:rgba(0,0,0,.6);color:#ffc86b;font-size:.9rem;padding:.35rem .8rem;border-radius:1rem;display:none}
 
 /* 版面一：相片全螢幕 */
-.overlay #info{left:0;right:0;bottom:0;padding:7rem 2rem 1.6rem;
- background:linear-gradient(to bottom,rgba(8,12,17,0),rgba(8,12,17,.62) 45%,rgba(8,12,17,.88))}
+.overlay #info{left:0;right:0;bottom:0;padding:5rem 2rem 1.5rem;text-shadow:0 1px 6px rgba(0,0,0,.55);
+ background:linear-gradient(to bottom,rgba(8,12,17,0),rgba(8,12,17,.6) 40%,rgba(8,12,17,.86))}
 .overlay #row{display:flex;align-items:flex-end;justify-content:space-between}
-.overlay #clock{font-size:6.4rem}
-.overlay #date{font-size:1.3rem;margin-top:.5rem}
-.overlay #days{width:23rem}
-.overlay #memo{margin-bottom:.8rem}
+.overlay #nicon{width:9.5rem;height:9.5rem;margin:0 1rem 0 -.6rem}
+.overlay #temp{font-size:10.5rem}
+.overlay #side{width:25rem}
+.overlay #clock{font-size:3.8rem}
+.overlay #date{font-size:1.3rem}
+.overlay #days{margin-top:.7rem}
+.overlay #memo{margin-bottom:.5rem}
 
 /* 版面二：左右分割 */
-.split #stage{right:32%}
-.split #info{right:0;top:0;bottom:0;width:32%;padding:2rem 1.6rem;background:#18212b}
-.split #row{display:flex;flex-direction:column;height:100%;justify-content:space-between}
-.split #clock{font-size:5.6rem}
-.split #date{font-size:1.25rem;margin-top:.6rem}
-.split .day{display:flex;align-items:center;text-align:left;font-size:1.2rem;padding:.25rem 0}
-.split #days{flex-direction:column}
-.split .day svg{margin:0 .9rem;width:2.5rem;height:2.5rem}
+.split #stage{right:34%}
+.split #info{right:0;top:0;bottom:0;width:34%;padding:1.6rem 1.5rem;background:#18212b}
+.split #info{display:flex;flex-direction:column}
+.split #row{display:flex;flex-direction:column;flex:1;min-height:0;justify-content:space-between}
+.split #nicon{width:6.6rem;height:6.6rem;margin:0 .6rem 0 -.4rem}
+.split #temp{font-size:8rem}
+.split #now{flex-wrap:wrap}
+.split #desc{font-size:1.2rem}
+.split #clock{font-size:3.5rem}
+.split #date{font-size:1.1rem}
+.split #days{flex-direction:column;margin-top:.8rem}
+.split .day{display:flex;align-items:center;text-align:left;font-size:1.2rem;padding:.2rem 0}
+.split .day svg{margin:0 .9rem;width:2.4rem;height:2.4rem}
 .split .day em{width:3.2rem}
 .split .day span{flex:1}
 .split .day u{margin:0;font-size:1.1rem}
-.split #memo{position:absolute;left:auto;right:1.6rem;bottom:.4rem;font-size:1.1rem;width:85%;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.split #memo{margin-bottom:.6rem;font-size:1.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.split #side{margin-bottom:0}
 .day em{font-style:normal}
 
 /* 直放 */
-.port.overlay #row{flex-wrap:wrap}
-.port.overlay #days{width:100%;margin-top:1.3rem}
-.port.split #stage{right:0;bottom:40%}
-.port.split #info{left:0;width:100%;top:60%}
-.port.split #row{flex-direction:row;flex-wrap:wrap;height:auto}
-.port.split #days{flex-direction:row;width:100%;margin-top:1rem}
+.port.overlay #row{display:block}
+.port.overlay #side{width:100%;margin-top:1rem}
+.port.split #stage{right:0;bottom:45%}
+.port.split #info{left:0;width:100%;top:55%;padding:1rem 2rem}
+.port.split #side{margin-bottom:0}
+.port.split #days{flex-direction:row}
 .port.split .day{display:block;text-align:center}
 .port.split .day svg{margin:.2rem auto}
 
@@ -102,13 +117,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#10151b;color:#f6f1e
 </style>
 </head>
 <body class="overlay">
-<div id="stage"><img alt=""><img alt=""><div id="empty"><span id="hint"></span></div></div>
+<div id="stage"><div class="bg"></div><div class="bg"></div><img alt=""><img alt=""><canvas id="fx"></canvas><div id="empty"><span id="hint"></span></div></div>
 <div id="info">
   <div id="memo"></div>
   <div id="row">
-    <div><div id="clock"></div><div id="date"></div></div>
     <div id="now"><div id="nicon"></div><div><div id="temp">--°</div><div id="desc">讀取天氣中</div></div></div>
-    <div id="days"></div>
+    <div id="side"><div id="ck"><div id="clock"></div><div id="date"></div></div><div id="days"></div></div>
   </div>
 </div>
 <div id="off"></div>
@@ -126,7 +140,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#10151b;color:#f6f1e
   <div class="f"><span>家庭留言</span><input id="s_memo" type="text" maxlength="60" placeholder="例如：週三倒垃圾"></div>
   <div class="f"><span>天氣地區</span><select id="s_place"></select></div>
   <div class="f"><span>版面</span><select id="s_layout"><option value="overlay">相片全螢幕</option><option value="split">相片與資訊分開</option></select></div>
-  <div class="f"><span>相片大小</span><select id="s_fit"><option value="cover">填滿畫面（會裁邊）</option><option value="contain">完整顯示（可能有黑邊）</option></select></div>
+  <div class="f"><span>相片大小</span><select id="s_fit"><option value="contain">完整顯示，不裁切</option><option value="cover">填滿畫面（會裁邊）</option></select></div>
+  <div class="f"><span>天氣動畫</span><select id="s_fx"><option value="auto">依目前天氣</option><option value="off">關閉</option><option value="sun">固定：晴天</option><option value="stars">固定：晴朗夜空</option><option value="cloud">固定：多雲</option><option value="rain">固定：下雨</option><option value="storm">固定：雷雨</option><option value="snow">固定：下雪</option><option value="fog">固定：起霧</option></select></div>
   <div class="f"><span>換照片時間</span><select id="s_seconds"><option value="10">10 秒</option><option value="20">20 秒</option><option value="30">30 秒</option><option value="60">1 分鐘</option><option value="300">5 分鐘</option><option value="1800">30 分鐘</option></select></div>
   <div class="f"><span>播放順序</span><select id="s_shuffle"><option value="1">隨機</option><option value="0">新的先播</option></select></div>
   <div class="f"><span>夜間變暗，從</span><select id="s_night_from"></select></div>
@@ -159,25 +174,27 @@ function word(c){
    61:'小雨',63:'下雨',65:'大雨',66:'凍雨',67:'凍雨',71:'小雪',73:'下雪',75:'大雪',77:'下雪',80:'短暫陣雨',81:'陣雨',82:'強陣雨',85:'陣雪',86:'陣雪',95:'雷雨',96:'雷雨冰雹',99:'雷雨冰雹'};
   return m[c]||'';
 }
-function icon(c,day){
+function icon(c,day,live){
   var k=kind(c),s='',i,a;
+  function mv(x,d){return live?'<animateTransform attributeName="transform" type="translate" values="0 0;'+x+' 0;0 0" dur="'+d+'s" repeatCount="indefinite"/>':'';}
   function sun(x,y,r){
     if(!day)return'<path d="M'+(x+r*.4)+' '+(y-r)+'a'+r+' '+r+' 0 1 0 '+(r*.75)+' '+(r*1.45)+'a'+(r*.95)+' '+(r*.95)+' 0 0 1 '+(-r*.75)+' '+(-r*1.45)+'z" fill="#ffe2a0"/>';
-    var t='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffc34d"/>';
+    var t='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#ffc34d"/><g>'+(live?'<animateTransform attributeName="transform" type="rotate" from="0 '+x+' '+y+'" to="360 '+x+' '+y+'" dur="24s" repeatCount="indefinite"/>':'');
     for(i=0;i<8;i++){a=i*Math.PI/4;t+='<line x1="'+(x+Math.cos(a)*r*1.35)+'" y1="'+(y+Math.sin(a)*r*1.35)+'" x2="'+(x+Math.cos(a)*r*1.75)+'" y2="'+(y+Math.sin(a)*r*1.75)+'" stroke="#ffc34d" stroke-width="3" stroke-linecap="round"/>';}
-    return t;
+    return t+'</g>';
   }
-  function cloud(y,f){return'<path d="M18 '+(y+18)+'a10 10 0 0 1 1-20a14 14 0 0 1 27-2a11 11 0 0 1 1 22z" fill="'+f+'"/>';}
+  function cloud(y,f){return'<path d="M18 '+(y+18)+'a10 10 0 0 1 1-20a14 14 0 0 1 27-2a11 11 0 0 1 1 22z" fill="'+f+'">'+mv(3,7)+'</path>';}
+  function fall(i,d){return live?'<animateTransform attributeName="transform" type="translate" values="2 -5;-2 7" dur="'+d+'s" begin="'+(-i*d/3).toFixed(2)+'s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="'+d+'s" begin="'+(-i*d/3).toFixed(2)+'s" repeatCount="indefinite"/>':'';}
   if(k==='sun')s=sun(32,32,14);
   else if(k==='part')s=sun(41,22,10)+cloud(32,'#e9eef3');
   else if(k==='cloud')s=cloud(28,'#c3ccd5');
   else if(k==='fog'){s=cloud(20,'#c3ccd5');for(i=0;i<3;i++)s+='<line x1="'+(12+i*4)+'" x2="'+(52-i*3)+'" y1="'+(45+i*6)+'" y2="'+(45+i*6)+'" stroke="#9fb0bf" stroke-width="3" stroke-linecap="round"/>';}
   else{
     s=cloud(20,k==='storm'?'#97a4b1':'#c3ccd5');
-    if(k==='storm')s+='<path d="M34 40l-8 11h6l-3 10 11-14h-7l4-7z" fill="#ffc34d"/>';
+    if(k==='storm')s+='<path d="M34 40l-8 11h6l-3 10 11-14h-7l4-7z" fill="#ffc34d">'+(live?'<animate attributeName="opacity" values="1;1;.25;1;1" keyTimes="0;.7;.76;.82;1" dur="4s" repeatCount="indefinite"/>':'')+'</path>';
     else for(i=0;i<3;i++){
-      if(k==='snow')s+='<circle cx="'+(22+i*10)+'" cy="'+(46+(i%2)*8)+'" r="2.6" fill="#fff"/>';
-      else s+='<line x1="'+(24+i*10)+'" y1="43" x2="'+(20+i*10)+'" y2="'+(53+(i%2)*4)+'" stroke="#62b4f0" stroke-width="3.2" stroke-linecap="round"/>';
+      if(k==='snow')s+='<circle cx="'+(22+i*10)+'" cy="'+(46+(i%2)*8)+'" r="2.6" fill="#fff">'+fall(i,2.6)+'</circle>';
+      else s+='<line x1="'+(24+i*10)+'" y1="43" x2="'+(20+i*10)+'" y2="'+(53+(i%2)*4)+'" stroke="#62b4f0" stroke-width="3.2" stroke-linecap="round">'+fall(i,1.1)+'</line>';
     }
   }
   return'<svg viewBox="0 0 64 64">'+s+'</svg>';
@@ -201,7 +218,8 @@ function daysHtml(d,from,to){
 }
 function drawMain(){
   if(!wx)return;var c=wx.data.current,d=wx.data.daily;
-  $('nicon').innerHTML=icon(c.weather_code,c.is_day===1);
+  $('nicon').innerHTML=icon(c.weather_code,c.is_day===1,S.fx!=='off');
+  fxPick();
   $('temp').innerHTML=r(c.temperature_2m)+'°';
   $('desc').textContent=wx.place+' '+word(c.weather_code)+'，體感 '+r(c.apparent_temperature)+'°';
   $('days').innerHTML=daysHtml(d,0,5);
@@ -233,6 +251,72 @@ function fetchWx(name,cb){
   get('https://api.open-meteo.com/v1/forecast?latitude='+p[1]+'&longitude='+p[2]+'&timezone=Asia%2FTaipei&forecast_days=7&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset',function(d){
     if(d&&d.current&&d.daily){c=cache[name]={place:name,at:now(),data:d};cb(c);}else cb(null);});
 }
+function soft(id,el,done){
+  if(S.fit!=='contain')return done();
+  dbGet('thumb',id,function(x){if(!x)return done();var i=new Image();
+    i.onload=function(){var c=document.createElement('canvas');c.width=24;c.height=Math.max(1,Math.round(24*i.naturalHeight/i.naturalWidth));c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+      el.style.backgroundImage='url('+c.toDataURL()+')';done();};i.onerror=done;i.src=x.url;});
+}
+/* ---------- 天氣動畫：畫在相片上層，每秒約 25 格，舊 iPad 也跑得動 ---------- */
+var fx=$('fx'),fg=fx.getContext('2d'),fk='',fp=[],fw=0,fh=0,ft=0,fSpr=null,flash=0,nextFlash=0,bolt=null,heavy=1;
+function rnd(a,b){return a+Math.random()*(b-a);}
+function sprite(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));return c;}
+function blob(g,x,y,rr,col,al){var q=g.createRadialGradient(x,y,0,x,y,rr);q.addColorStop(0,'rgba('+col+','+al+')');q.addColorStop(1,'rgba('+col+',0)');g.fillStyle=q;g.fillRect(x-rr,y-rr,rr*2,rr*2);}
+function fxPick(){
+  var k=S.fx,c=wx&&wx.data.current,code=c?c.weather_code:-1;heavy=1;
+  if(k==='auto'){k=c?kind(code):'off';
+    if(k==='sun'&&c.is_day!==1)k='stars';if(k==='part')k=c.is_day===1?'part':'nightpart';
+    if(code===51||code===53||code===61||code===80)heavy=.6;if(code===65||code===82||code===99)heavy=1.7;}
+  if(k!==fk||fx.width!==fw){fk=k;fxInit();}
+}
+function fxInit(){
+  var i,n;fw=fx.width=fx.clientWidth;fh=fx.height=fx.clientHeight;fp=[];fSpr=null;bolt=null;flash=0;nextFlash=now()+3000;
+  if(!fw||!fh)return;
+  if(fk==='rain'||fk==='storm')for(i=0,n=Math.round(fw/11*heavy);i<n;i++)fp.push({x:rnd(0,fw*1.2),y:rnd(-fh,fh),z:rnd(.5,1)});
+  if(fk==='snow')for(i=0;i<70;i++)fp.push({x:rnd(0,fw),y:rnd(0,fh),z:rnd(.35,1),a:rnd(0,6)});
+  if(fk==='stars'||fk==='nightpart')for(i=0,n=fk==='stars'?70:35;i<n;i++)fp.push({x:rnd(0,fw),y:rnd(0,fh*.6),z:rnd(.7,2),a:rnd(0,6)});
+  if(fk==='cloud'||fk==='part'||fk==='nightpart'||fk==='storm'){
+    fSpr=sprite(420,190,function(g){var m=[[120,115,75],[190,85,85],[270,95,80],[330,125,60],[220,130,60]],j;for(j=0;j<m.length;j++)blob(g,m[j][0],m[j][1],m[j][2],fk==='storm'?'90,100,115':'255,255,255',.5);});
+    for(i=0,n=fk==='cloud'?6:4;i<n;i++)fp.push({c:1,x:rnd(-300,fw),y:rnd(-60,fh*.26),z:rnd(.7,1.5)});
+  }
+  if(fk==='fog'){fSpr=sprite(600,150,function(g){var j;for(j=0;j<7;j++)blob(g,90+j*70,75,75,'235,240,245',.4);});
+    for(i=0;i<9;i++)fp.push({c:1,x:rnd(-500,fw),y:rnd(0,fh*.75),z:rnd(1,1.9)*(i%2?1:-1)});}
+  if(fk==='sun'||fk==='part'){
+    var R=Math.round(Math.min(fw,fh)*.95);
+    fSpr={cloud:fSpr,glow:sprite(R,R,function(g){blob(g,R/2,R/2,R/2,'255,210,125',.6);}),
+      ray:sprite(R*2,R*2,function(g){var j,a,q=g.createRadialGradient(R,R,0,R,R,R);q.addColorStop(0,'rgba(255,228,165,.17)');q.addColorStop(1,'rgba(255,225,150,0)');g.fillStyle=q;
+        for(j=0;j<12;j++){a=j*Math.PI/6;var w=.06+.05*(j%3);[1,.7,.4].forEach(function(m){g.beginPath();g.moveTo(R,R);g.lineTo(R+Math.cos(a-w*m)*R,R+Math.sin(a-w*m)*R);g.lineTo(R+Math.cos(a+w*m)*R,R+Math.sin(a+w*m)*R);g.fill();});}})};
+    for(i=0;i<16;i++)fp.push({d:1,x:rnd(0,fw),y:rnd(0,fh),z:rnd(1.5,4),a:rnd(0,6)});
+  }
+}
+function fxDraw(){
+  var i,p,g=fg,T=now(),dt=Math.min(.1,(T-ft)/1000),s=T/1000,cl,w,h,sun=fk==='sun'||fk==='part';ft=T;
+  g.clearRect(0,0,fw,fh);
+  if(sun){g.globalCompositeOperation='lighter';g.save();g.translate(fw*.97,-fh*.04);g.rotate(s*.05);g.globalAlpha=.75+.25*Math.sin(s*.7);g.drawImage(fSpr.ray,-fSpr.ray.width/2,-fSpr.ray.height/2);g.restore();
+    g.globalAlpha=.85+.15*Math.sin(s*1.1);g.drawImage(fSpr.glow,fw*.97-fSpr.glow.width/2,-fh*.04-fSpr.glow.height/2);g.globalCompositeOperation='source-over';}
+  cl=sun?fSpr.cloud:fSpr;
+  if(fk==='rain'||fk==='storm'){g.strokeStyle='#cfe6fa';g.lineCap='round';}
+  g.fillStyle='#fff';
+  for(i=0;i<fp.length;i++){p=fp[i];
+    if(p.c){w=cl.width*Math.abs(p.z);h=cl.height*Math.abs(p.z);p.x+=dt*(fk==='fog'?16:11)*p.z;if(p.z>0&&p.x>fw)p.x=-w;if(p.z<0&&p.x<-w)p.x=fw;g.globalAlpha=fk==='fog'?.5:.62;g.drawImage(cl,p.x,p.y,w,h);}
+    else if(p.d){p.y-=dt*9*p.z/3;p.x+=dt*5*Math.sin(s*.5+p.a);if(p.y<-5){p.y=fh;p.x=rnd(0,fw);}g.globalAlpha=.25+.25*Math.sin(s+p.a);g.fillStyle='#ffe9b0';g.beginPath();g.arc(p.x,p.y,p.z,0,7);g.fill();}
+    else if(fk==='snow'){p.y+=dt*70*p.z;p.x+=dt*22*Math.sin(s*.8+p.a);if(p.y>fh+6){p.y=-6;p.x=rnd(0,fw);}g.globalAlpha=.5+.45*p.z;g.beginPath();g.arc(p.x,p.y,5*p.z,0,7);g.fill();}
+    else if(fk==='stars'||fk==='nightpart'){g.globalAlpha=.45+.45*Math.sin(s*1.3+p.a);g.beginPath();g.arc(p.x,p.y,p.z,0,7);g.fill();}
+    else{p.y+=dt*820*p.z;p.x-=dt*130*p.z;if(p.y>fh){p.y=rnd(-120,-20);p.x=rnd(0,fw*1.2);}g.globalAlpha=.7*p.z;g.lineWidth=2.1*p.z;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+5.5*p.z,p.y-34*p.z);g.stroke();}
+  }
+  if(fk==='storm'){
+    if(T>nextFlash){nextFlash=T+rnd(8000,16000);flash=1;var bx=rnd(fw*.2,fw*.8),by=0;bolt=[[bx,by]];while(by<fh*.5){bx+=rnd(-38,38);by+=rnd(22,48);bolt.push([bx,by]);}}
+    if(flash>0){g.globalAlpha=flash*.2;g.fillStyle='#dfe9ff';g.fillRect(0,0,fw,fh);g.globalAlpha=flash;g.strokeStyle='#fff3c4';g.lineWidth=3.5;g.lineJoin='round';g.beginPath();for(i=0;i<bolt.length;i++)g[i?'lineTo':'moveTo'](bolt[i][0],bolt[i][1]);g.stroke();flash-=dt*1.6;}
+  }
+  g.globalAlpha=1;
+}
+function fxLoop(){
+  var idle=!fk||fk==='off'||document.hidden||$('panel').className==='on'||$('set').className==='on'||$('night').className==='on';
+  if(idle){if(fk==='off'&&fw)fg.clearRect(0,0,fw,fh);setTimeout(fxLoop,500);return;}
+  if(fw!==fx.clientWidth||fh!==fx.clientHeight)fxInit();
+  if(fw&&fh)fxDraw();
+  setTimeout(function(){window.requestAnimationFrame(fxLoop);},24);
+}
 function loadWx(){var n=S.place;fetchWx(n,function(w){
   if(n!==S.place)return;
   if(w){wx=w;save('wx',w);drawMain();$('off').style.display='none';}
@@ -248,9 +332,9 @@ function show(step){
   lastShow=now();
   if(photos.length===1&&old.className==='on'&&old.getAttribute('data-id')===String(order[pos]))return;
   busy=true;var id=order[pos];
-  next.onload=function(){next.onload=next.onerror=null;next.className='on';old.className='';front=1-front;busy=false;if(curUrl)revoke(curUrl);curUrl=url;};
+  next.onload=function(){next.onload=next.onerror=null;next.className='on';old.className='';var bg=document.querySelectorAll('.bg');bg[1-front].className='bg on';bg[front].className='bg';front=1-front;busy=false;if(curUrl)revoke(curUrl);curUrl=url;};
   next.onerror=function(){next.onload=next.onerror=null;busy=false;revoke(url);};
-  dbGet('full',id,function(rec){if(!rec){busy=false;return;}url=URL.createObjectURL(new Blob([rec.buf],{type:'image/jpeg'}));next.setAttribute('data-id',id);next.src=url;});
+  dbGet('full',id,function(rec){if(!rec){busy=false;return;}url=URL.createObjectURL(new Blob([rec.buf],{type:'image/jpeg'}));next.setAttribute('data-id',id);soft(id,document.querySelectorAll('.bg')[1-front],function(){next.src=url;});});
 }
 function revoke(u){setTimeout(function(){URL.revokeObjectURL(u);},2000);}
 function save(k,v){try{localStorage.setItem('board_'+k,JSON.stringify(v));}catch(e){}}
@@ -326,14 +410,14 @@ $('file').onchange=function(){
   }
   next();
 };
-var DEF={place:'新北土城',seconds:20,layout:'overlay',fit:'cover',shuffle:true,night_from:23,night_to:6,memo:''},KEYS=['memo','place','layout','fit','seconds','shuffle','night_from','night_to'];
+var DEF={place:'新北土城',seconds:20,layout:'overlay',fit:'contain',fx:'auto',v:2,shuffle:true,night_from:23,night_to:6,memo:''},KEYS=['memo','place','layout','fit','fx','seconds','shuffle','night_from','night_to'];
 function initSet(){
-  var o=load('set')||{},k,h='',i;for(k in DEF)S[k]=o[k]===undefined?DEF[k]:o[k];
+  var o=load('set')||{},k,h='',i;if(o.v!==2){o.v=2;o.fit='contain';}for(k in DEF)S[k]=o[k]===undefined?DEF[k]:o[k];
   for(i=0;i<PL.length;i++)h+='<option>'+PL[i][0]+'</option>';$('place').innerHTML=$('s_place').innerHTML=h;
   h='';for(i=0;i<24;i++)h+='<option value="'+i+'">'+i+':00</option>';$('s_night_from').innerHTML=$('s_night_to').innerHTML=h;
   KEYS.forEach(function(k){var e=$('s_'+k);e.value=k==='shuffle'?(S[k]?'1':'0'):S[k];
     e.onchange=function(){var v=this.value;S[k]=k==='shuffle'?v==='1':(k==='seconds'||k.indexOf('night')===0)?+v:v;save('set',S);
-      layout();$('memo').textContent=S.memo;if(k==='place')loadWx();if(k==='shuffle'){order=photos.slice();if(S.shuffle)shuffle(order);pos=-1;}};});
+      layout();$('memo').textContent=S.memo;if(k==='place')loadWx();if(k==='fx'){drawMain();fxPick();}if(k==='fit'){pos--;show(1);}if(k==='shuffle'){order=photos.slice();if(S.shuffle)shuffle(order);pos=-1;}};});
   $('memo').textContent=S.memo;
   $('hint').innerHTML=navigator.standalone===false?'請先按分享鈕，選「加入主畫面螢幕」<br>再從桌面的「家庭看板」圖示打開，加入照片':'還沒有照片<br>點一下畫面，選「照片與設定」就能加入';
 }
@@ -373,7 +457,7 @@ document.addEventListener('touchmove',function(e){var n=e.target;while(n){if(n.i
 window.onresize=function(){layout();};
 initSet();layout();wx=load('wx');if(wx&&(wx.place!==S.place||now()-wx.at>43200000))wx=null;drawMain();loadWx();tick();
 var probe=new Image();probe.onload=function(){autoTurn=probe.naturalWidth===2;};probe.src=PROBE;
-openDb(refresh);
+openDb(refresh);fxPick();fxLoop();
 setInterval(tick,1000);setInterval(loadWx,1500000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js')['catch'](function(){});
 })();
